@@ -98,10 +98,11 @@ export function InputSchemaFromParameters(
       ]),
     ) as Record<string, PropertyDescription>,
     required: Object.entries(params)
-      .map(([k, v]) => (v.required ? k : undefined))
+      .map(([k, v]) => (v.required ? v.name : undefined))
       .filter((v): v is string => v !== undefined),
   } as InputSchemaType;
 }
+
 export function ToolArgsToParameterList<
   TParams extends readonly NamedParam<string, ParamDef>[] = [],
 >(toolArgs: Record<string, any>, params: TParams): (any | undefined)[] {
